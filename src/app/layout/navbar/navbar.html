@@ -1,0 +1,124 @@
+<header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+
+        <!-- Brand -->
+
+        <a
+            routerLink="/"
+            class="text-2xl font-bold tracking-tight text-slate-900">
+
+            My Portfolio
+
+        </a>
+
+        <!-- Desktop Menu -->
+
+        <nav
+            class="hidden items-center gap-2 rounded-full border border-slate-200 bg-white p-2 shadow-sm lg:flex">
+
+            @for(item of menuItems; track item.route){
+
+            <a
+                [routerLink]="item.route"
+                routerLinkActive="active-link"
+                [routerLinkActiveOptions]="{exact:item.route==='/' }"
+                class="rounded-full px-5 py-2 text-sm font-medium text-slate-600 transition-all duration-300">
+
+                {{item.label}}
+
+            </a>
+
+            }
+
+        </nav>
+
+        <!-- Desktop Actions -->
+
+        <div class="hidden items-center gap-3 lg:flex">
+
+            <button
+                (click)="toggle()"
+                class="rounded-full border border-slate-200 p-3 transition-all duration-300 hover:bg-slate-100">
+
+                @if(theme.isDark()){
+
+                    ☀️
+
+                }@else{
+
+                    🌙
+
+                }
+
+            </button>
+
+            <a
+                href="/files/ANDRIANINA_RANJARIVO_CV.pdf"
+                target="_blank"
+                class="rounded-full bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-700">
+
+                View Resume
+
+            </a>
+
+        </div>
+
+        <!-- Mobile Button -->
+
+        <button
+            (click)="toggleMenu()"
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 lg:hidden">
+
+            @if(!isMenuOpen()){
+
+            ☰
+
+            }@else{
+
+            ✕
+
+            }
+
+        </button>
+
+    </div>
+
+    <!-- Mobile Drawer -->
+
+    @if(isMenuOpen()){
+
+    <div
+        class="border-t border-slate-200 bg-white lg:hidden">
+
+        <nav class="flex flex-col p-5">
+
+            @for(item of menuItems; track item.route){
+
+            <a
+                [routerLink]="item.route"
+                routerLinkActive="active-link"
+                [routerLinkActiveOptions]="{exact:item.route==='/' }"
+                (click)="closeMenu()"
+                class="rounded-xl px-4 py-4 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600">
+
+                {{item.label}}
+
+            </a>
+
+            }
+
+            <button
+                class="mt-5 rounded-xl bg-blue-600 py-4 font-semibold text-white">
+
+                Download CV
+
+            </button>
+
+        </nav>
+
+    </div>
+
+    }
+
+</header>
